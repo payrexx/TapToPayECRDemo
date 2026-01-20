@@ -37,6 +37,7 @@ dependencies {
     implementation(libs.activity)
     implementation(libs.constraintlayout)
     implementation(libs.gson)
+//    implementation(project(":taptopay-sdk"))
     implementation(libs.payrexxtaptopaysdk)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

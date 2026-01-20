@@ -17,7 +17,7 @@ public class TransactionListActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_transaction_list);
         Bundle extras = getIntent().getExtras();
-        if (extras == null ) {
+        if (extras == null) {
             finish();
             return;
         }

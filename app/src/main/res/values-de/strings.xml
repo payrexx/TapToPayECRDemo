@@ -24,4 +24,9 @@
     <string name="refund">Zurückerstatten</string>
     <string name="refund_amount_too_high">Der Betrag für die Rückerstattung ist zu hoch</string>
     <string name="refund_failed">Rückerstattung fehlgeschlagen</string>
+    <string name="pm_all">Alle</string>
+    <string name="pm_twint">Twint</string>
+    <string name="pm_card">Karte</string>
+    <string name="pm_unknown">Unbekannt</string>
+    <string name="payment_method">Zahlungsmittel</string>
 </resources>

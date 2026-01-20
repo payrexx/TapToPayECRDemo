@@ -1,14 +1,15 @@
 [versions]
-agp = "8.13.1"
+agp = "8.13.2"
 gson = "2.13.2"
 junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
 appcompat = "1.7.1"
 material = "1.13.0"
-activity = "1.12.0"
+activity = "1.12.2"
 constraintlayout = "2.2.1"
-payrexxtaptopaysdk = "1.0.0"
+fragment = "1.8.9"
+payrexxtaptopaysdk = "1.0.1"
 
 [libraries]
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
@@ -20,7 +21,9 @@ material = { group = "com.google.android.material", name = "material", version.r
 activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 payrexxtaptopaysdk = { group = "io.github.payrexx", name = "taptopay-sdk", version.ref="payrexxtaptopaysdk" }
+fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+#android-library = { id = "com.android.library", version.ref = "agp" }
 
