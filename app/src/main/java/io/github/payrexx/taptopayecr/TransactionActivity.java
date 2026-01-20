@@ -37,7 +37,7 @@ public class TransactionActivity extends AppCompatActivity {
 
         ImageView statusImage = findViewById(R.id.status_image);
 
-        if (extras == null ) {
+        if (extras == null) {
             finish();
             return;
         }
@@ -92,7 +92,8 @@ public class TransactionActivity extends AppCompatActivity {
             AlertDialog.Builder builder = new AlertDialog.Builder(TransactionActivity.this);
             builder.setView(R.layout.refund_dialog);
             builder.setTitle(R.string.refund);
-            builder.setNegativeButton(R.string.cancel,
+            builder.setNegativeButton(
+                R.string.cancel,
                 (dialogInterface, i) -> dialogInterface.cancel()
             );
             builder.setPositiveButton(R.string.refund, (dialogInterface, i) -> {
@@ -100,54 +101,57 @@ public class TransactionActivity extends AppCompatActivity {
                 EditText editText = dialog.findViewById(R.id.Amount);
                 Float amount1 = Float.parseFloat(editText.getText().toString());
                 if (response.transaction.refundableAmount < amount1) {
-                    Toast toast = new Toast(TransactionActivity.this);
-                    toast.setText(R.string.refund_amount_too_high);
-                    toast.show();
+                    Toast.makeText(
+                        TransactionActivity.this,
+                        R.string.refund_amount_too_high,
+                        Toast.LENGTH_SHORT
+                    ).show();
                     return;
                 }
                 if (response.transaction.voidable && amount1.equals(response.transaction.amount)) {
                     VoidDto voidDto = new VoidDto(response.transaction.id);
-                    tapToPay.doOperation(
-                        new Void(voidDto),
-                        result -> {
-                            if (!(result instanceof EmptyResponse)) {
-                                SingleResponse response1 = (SingleResponse) result;
-                                if (response1.transaction != null) {
-                                    Intent intent = new Intent(
-                                        TransactionActivity.this,
-                                        TransactionActivity.class
-                                    );
-                                    intent.putExtra("response", response1);
-                                    startActivity(intent);
-                                    finish();
-                                    return;
-                                }
+                    tapToPay.doOperation(new Void(voidDto), result -> {
+                        if (!(result instanceof EmptyResponse)) {
+                            SingleResponse response1 = (SingleResponse) result;
+                            if (response1.transaction != null) {
+                                Intent intent = new Intent(
+                                    TransactionActivity.this,
+                                    TransactionActivity.class
+                                );
+                                intent.putExtra("response", response1);
+                                startActivity(intent);
+                                finish();
+                                return;
                             }
-                            Toast toast = new Toast(TransactionActivity.this);
-                            toast.setText(R.string.refund_failed);
-                            toast.show();
                         }
-                    );
+                        Toast.makeText(
+                            TransactionActivity.this,
+                            R.string.refund_failed,
+                            Toast.LENGTH_SHORT
+                        ).show();
+                    });
                 } else {
                     RefundDto refundDto = new RefundDto(response.transaction.id, amount1);
-                    tapToPay.doOperation(
-                        new Refund(refundDto),
-                        result -> {
-                            if (!(result instanceof EmptyResponse)) {
-                                SingleResponse response1 = (SingleResponse) result;
-                                if (response1.transaction != null) {
-                                    Intent intent = new Intent(TransactionActivity.this, TransactionActivity.class);
-                                    intent.putExtra("response", response1);
-                                    startActivity(intent);
-                                    finish();
-                                    return;
-                                }
+                    tapToPay.doOperation(new Refund(refundDto),result -> {
+                        if (!(result instanceof EmptyResponse)) {
+                            SingleResponse response1 = (SingleResponse) result;
+                            if (response1.transaction != null) {
+                                Intent intent = new Intent(
+                                    TransactionActivity.this,
+                                    TransactionActivity.class
+                                );
+                                intent.putExtra("response", response1);
+                                startActivity(intent);
+                                finish();
+                                return;
                             }
-                            Toast toast = new Toast(TransactionActivity.this);
-                            toast.setText(R.string.refund_failed);
-                            toast.show();
                         }
-                    );
+                        Toast.makeText(
+                            TransactionActivity.this,
+                            R.string.refund_failed,
+                            Toast.LENGTH_SHORT
+                        ).show();
+                    });
                 }
                 dialogInterface.cancel();
             });
@@ -163,38 +167,41 @@ public class TransactionActivity extends AppCompatActivity {
             builder.setTitle(R.string.send_receipt);
             builder.setNegativeButton(R.string.send_sms, (dialogInterface, i) -> {
                 AlertDialog dialog = (AlertDialog) dialogInterface;
-                EditText editText = dialog.findViewById(R.id.EmailSms);
-                ReceiptDto receiptDto = new ReceiptDto(response.transaction.id, "sms", editText.getText().toString());
-                tapToPay.doOperation(
-                    new Receipt(receiptDto),
-                    result -> {
-                        String message = getString(R.string.receipt_sent);
-                        if (result instanceof EmptyResponse || ((SingleResponse)result).message.equals("Failure")) {
-                            message = getString(R.string.receipt_send_failed);
-                        }
-                        Toast toast = new Toast(TransactionActivity.this);
-                        toast.setText(message);
-                        toast.show();
-                    }
+                EditText emailOrPhone = dialog.findViewById(R.id.EmailSms);
+                ReceiptDto receiptDto = new ReceiptDto(
+                    response.transaction.id,
+                    "sms",
+                    emailOrPhone.getText().toString()
                 );
+                tapToPay.doOperation(new Receipt(receiptDto), result -> {
+                    String message = getString(R.string.receipt_sent);
+                    if (result instanceof EmptyResponse || ((SingleResponse) result).message.equals(
+                        "Failure")) {
+                        message = getString(R.string.receipt_send_failed);
+                    }
+                    Toast.makeText(TransactionActivity.this, message, Toast.LENGTH_SHORT)
+                         .show();
+                });
                 dialogInterface.cancel();
             });
+
             builder.setPositiveButton(R.string.send_email, (dialogInterface, i) -> {
                 AlertDialog dialog = (AlertDialog) dialogInterface;
-                EditText editText = dialog.findViewById(R.id.EmailSms);
-                ReceiptDto receiptDto = new ReceiptDto(response.transaction.id, "email", editText.getText().toString());
-                tapToPay.doOperation(
-                    new Receipt(receiptDto),
-                    result -> {
-                        String message = getString(R.string.receipt_sent);
-                        if (result instanceof EmptyResponse || ((SingleResponse)result).message.equals("Failure")) {
-                            message = getString(R.string.receipt_send_failed);
-                        }
-                        Toast toast = new Toast(TransactionActivity.this);
-                        toast.setText(message);
-                        toast.show();
-                    }
+                EditText emailOrPhone = dialog.findViewById(R.id.EmailSms);
+                ReceiptDto receiptDto = new ReceiptDto(
+                    response.transaction.id,
+                    "email",
+                    emailOrPhone.getText().toString()
                 );
+                tapToPay.doOperation(new Receipt(receiptDto),result -> {
+                    String message = getString(R.string.receipt_sent);
+                    if (result instanceof EmptyResponse || ((SingleResponse) result).message.equals(
+                        "Failure")) {
+                        message = getString(R.string.receipt_send_failed);
+                    }
+                    Toast.makeText(TransactionActivity.this, message, Toast.LENGTH_SHORT)
+                         .show();
+                });
                 dialogInterface.cancel();
             });
 

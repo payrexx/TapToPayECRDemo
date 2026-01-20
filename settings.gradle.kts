@@ -21,3 +21,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "Payrexx Tap To Pay ECR Demo"
 include(":app")
+
+//include(":taptopay-sdk")
+//
+//project(":taptopay-sdk").projectDir = file("../TapToPaySDK/taptopay-sdk")

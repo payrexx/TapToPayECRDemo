@@ -23,4 +23,9 @@
     <string name="refund">Refund</string>
     <string name="refund_amount_too_high">Refund amount is too high</string>
     <string name="refund_failed">Refund failed</string>
+    <string name="pm_all">All</string>
+    <string name="pm_twint">Twint</string>
+    <string name="pm_card">Card</string>
+    <string name="pm_unknown">Unknown</string>
+    <string name="payment_method">Payment method</string>
 </resources>
